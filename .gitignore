@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Environment variables (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Nuxt build & cache
+.nuxt/
+.output/
+dist/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
