@@ -1,0 +1,7 @@
+@use 'breakpoints' as *;
+
+@mixin respond-to($bp) {
+  @media (min-width: map-get($breakpoints, $bp)) {
+    @content;
+  }
+}
