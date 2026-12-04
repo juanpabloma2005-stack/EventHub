@@ -69,7 +69,11 @@ const register = async ({ name, email, password, role = 'Attendee' }) => {
     emailVerificationExpires,
   });
 
-  await emailService.sendVerificationEmail(user, rawVerificationToken);
+  try {
+    await emailService.sendVerificationEmail(user, rawVerificationToken);
+  } catch (err) {
+    console.error(`Failed to send verification email to ${user.email}:`, err.message);
+  }
 
   const tokens = generateTokens(user);
   const refreshHash = hashToken(tokens.refreshToken);
@@ -259,7 +263,11 @@ const forgotPassword = async ({ email }) => {
     passwordResetExpires,
   });
 
-  await emailService.sendPasswordResetEmail(user, rawResetToken);
+  try {
+    await emailService.sendPasswordResetEmail(user, rawResetToken);
+  } catch (err) {
+    console.error(`Failed to send password reset email to ${user.email}:`, err.message);
+  }
 
   return {
     message: 'If the email is registered, a recovery link has been sent',

@@ -60,7 +60,11 @@ const createReservation = async ({ eventId }, user) => {
     throw err;
   }
 
-  await emailService.sendReservationConfirmationEmail(user, event, reservation);
+  try {
+    await emailService.sendReservationConfirmationEmail(user, event, reservation);
+  } catch (err) {
+    console.error(`Failed to send reservation confirmation email to ${user.email}:`, err.message);
+  }
 
   return reservation;
 };
@@ -145,7 +149,12 @@ const cancelReservation = async (reservationId, user) => {
   }
 
   await eventRepository.incrementAvailableSpotAtomically(reservation.event._id);
-  await emailService.sendReservationCancellationEmail(reservation.attendee, reservation.event, cancelled);
+
+  try {
+    await emailService.sendReservationCancellationEmail(reservation.attendee, reservation.event, cancelled);
+  } catch (err) {
+    console.error(`Failed to send reservation cancellation email to ${reservation.attendee?.email}:`, err.message);
+  }
 
   return cancelled;
 };

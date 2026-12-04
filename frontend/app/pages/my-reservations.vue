@@ -3,6 +3,7 @@ const { apiFetch } = useAuth()
 
 const reservations = ref([])
 const loading = ref(true)
+const cancellingId = ref('')
 const errorMessage = ref('')
 const successMessage = ref('')
 
@@ -21,6 +22,8 @@ async function loadMyReservations() {
 }
 
 async function handleCancel(reservationId) {
+  if (cancellingId.value) return
+  cancellingId.value = reservationId
   errorMessage.value = ''
   successMessage.value = ''
 
@@ -32,6 +35,8 @@ async function handleCancel(reservationId) {
     await loadMyReservations()
   } catch (err) {
     errorMessage.value = err.message
+  } finally {
+    cancellingId.value = ''
   }
 }
 
@@ -72,9 +77,10 @@ onMounted(loadMyReservations)
           v-if="item.status === 'confirmed'"
           type="button"
           class="btn btn--danger"
+          :disabled="cancellingId === item._id"
           @click="handleCancel(item._id)"
         >
-          Cancelar Reservación
+          {{ cancellingId === item._id ? 'Cancelando...' : 'Cancelar Reservación' }}
         </button>
       </article>
     </div>
